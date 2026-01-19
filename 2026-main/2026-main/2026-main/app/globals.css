@@ -1,0 +1,63 @@
+:root {
+  /* Default Initial Colors */
+  --color-brand-default: #6F8F7B;
+  --color-brand-light: #E6F3EE;
+  --color-brand-hover: #5A7865;
+  --color-brand-text: #2C4A3E;
+  /* Default Gradient */
+  --bg-gradient-from: #F5F9F8;
+  --bg-gradient-to: #E6F3EE;
+  
+  /* Card Gradient Defaults */
+  --color-card-from: #6F8F7B;
+  --color-card-via: #5A7865;
+  --color-card-to: #2C4A3E;
+
+  /* Transparency Variable */
+  --glass-opacity: 0.9;
+}
+
+body {
+  font-family: 'Quicksand', 'Noto Sans SC', sans-serif;
+  overscroll-behavior: none;
+  transition: background-color 0.5s ease;
+  background: linear-gradient(135deg, var(--bg-gradient-from) 0%, var(--bg-gradient-to) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Global Glassmorphism Class */
+.glass-card {
+  background-color: rgba(255, 255, 255, var(--glass-opacity)) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .glass-card {
+  background-color: rgba(15, 23, 42, var(--glass-opacity)) !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.02); opacity: 0.95; }
+}
+.animate-pulse-slow {
+  animation: pulse-slow 3s infinite ease-in-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
